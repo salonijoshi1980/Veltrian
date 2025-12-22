@@ -45,6 +45,48 @@ export default function Header() {
           )}
         </div>
       </div>
+      {/* Mobile menu toggle + responsive behavior */}
+{(() => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <>
+      {/* Hamburger button (mobile only) */}
+      <button
+        className="md:hidden absolute right-4 top-4 text-gray-700"
+        onClick={() => setIsOpen(!isOpen)}
+        aria-label="Toggle Menu"
+      >
+        <svg
+          className="h-6 w-6"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          viewBox="0 0 24 24"
+        >
+          {isOpen ? (
+            <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+          ) : (
+            <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          )}
+        </svg>
+      </button>
+
+      {/* Mobile navigation */}
+      {isOpen && (
+        <div className="md:hidden w-full bg-white shadow-md mt-4">
+          <nav className="flex flex-col space-y-4 px-6 py-4">
+            <a href="#home" className="text-gray-700">Home</a>
+            <a href="#about" className="text-gray-700">About</a>
+            <a href="#services" className="text-gray-700">Services</a>
+            <a href="#contact" className="text-gray-700">Contact</a>
+          </nav>
+        </div>
+      )}
+    </>
+  );
+})()}
+
     </header>
   );
 }
