@@ -7,3 +7,61 @@
     @apply outline-none focus:outline-none;
   }
 }
+
+/* Keyboard users get a visible focus ring (mouse clicks do not show it) */
+:is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #7c3aed;
+  outline-offset: 2px;
+}
+input[type="email"]:focus-visible { outline-offset: -4px; }
+.dark :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline-color: #c4b5fd;
+}
+label:focus-within { outline: 2px solid #7c3aed; outline-offset: 2px; }
+
+/* Dark theme: page and form defaults */
+html.dark body { background-color: #0f172a; color: #e2e8f0; }
+html.dark input:not([type="radio"], [type="checkbox"]),
+html.dark textarea,
+html.dark select { background-color: #0f172a; color: #f1f5f9; }
+
+/* High contrast */
+.contrast {
+  --hc-fg: #000;
+  --hc-bg: #fff;
+  --hc-accent: #3b0764;
+}
+.contrast.dark {
+  --hc-fg: #fff;
+  --hc-bg: #000;
+  --hc-accent: #e9d5ff;
+}
+.contrast :is([class*="text-slate-"], [class*="text-gray-"]) {
+  color: var(--hc-fg) !important;
+}
+.contrast [class*="text-purple-"] { color: var(--hc-accent) !important; }
+.contrast :is([class*="border-slate-"], [class*="border-purple-"]) {
+  border-color: var(--hc-fg) !important;
+}
+.contrast .bg-clip-text {
+  background-image: none !important;
+  color: var(--hc-accent) !important;
+}
+.contrast :is(button, a).bg-gradient-to-r {
+  background-image: none !important;
+  background-color: var(--hc-fg) !important;
+  color: var(--hc-bg) !important;
+}
+.contrast a:not([class*="bg-"]) { text-decoration: underline; }
+/* The footer stays dark in both themes */
+.contrast footer,
+.contrast footer :is([class*="text-"], a) { color: #fff !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
