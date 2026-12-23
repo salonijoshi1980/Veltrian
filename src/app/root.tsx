@@ -20,6 +20,10 @@ import {
   Component,
 } from "react";
 import "./global.css";
+// @ts-ignore
+import AccessibilityControls from "./components/Accessibility/AccessibilityControls";
+// @ts-ignore
+import { initScript } from "./components/Accessibility/preferences";
 
 import fetch from "@/__create/fetch";
 import { ClerkProvider, useClerkAuth } from "@/auth";
@@ -387,9 +391,10 @@ export function Layout({ children }: { children: ReactNode }) {
     }
   }, [pathname]);
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
+        <script dangerouslySetInnerHTML={{ __html: initScript }} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
@@ -399,6 +404,7 @@ export function Layout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <ClientOnly loader={() => children} />
+        <AccessibilityControls />
         <HotReloadIndicator />
         <Toaster position="bottom-right" />
         <ScrollRestoration />
